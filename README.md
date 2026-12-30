@@ -1,56 +1,45 @@
- # CIE2 – Activity 1: Multiple Linear Regression
+# LaptopPrice AI
 
-## Project Overview
-This project implements Multiple Linear Regression using Python and Scikit-learn to predict a continuous numerical value based on multiple input features.
+A Streamlit laptop price predictor based on the original RCA Activity 01 notebook and its matching 150-row laptop dataset. The original multiple linear regression pipeline (one-hot brand encoding and numeric features) is trained at application startup and cached. No external API or model download is required.
 
-## Objectives
-- Understand Multiple Linear Regression.
-- Perform data preprocessing.
-- Train and test a regression model.
-- Calculate regression evaluation metrics.
-- Visualize actual and predicted values.
-- Compare single-feature and multiple-feature regression.
+## Features
+- Interactive laptop price estimator (INR)
+- Six specification inputs and downloadable estimates
+- Test-set evaluation: R², MAE, MSE, RMSE and actual-vs-predicted scatter chart
+- Dataset explorer with brand filtering, summary and CSV export
 
-## Technologies Used
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Google Colab / Jupyter Notebook
+## Run locally (Python 3.12 recommended)
 
-## Dataset
-Dataset: laptop prices dataset
+Open the extracted project folder in VS Code and run:
 
-Dataset Source: https://www.kaggle.com/datasets/anubhavgoyal10/laptop-prices-dataset
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-## Work Completed
-- Dataset loading and exploration.
-- Data cleaning and preprocessing.
-- Training and testing split.
-- Single-feature regression.
-- Multiple-feature regression.
-- Manual calculation worksheet.
-- Residual analysis and visualization.
-- Model evaluation.
+## Deploy on Streamlit Community Cloud
 
-## Model Evaluation Results
+1. Create a GitHub repository, for example `laptop-price-ai`.
+2. Upload **all contents** of this folder (not just the ZIP), including the hidden `.streamlit` folder. Ensure `app.py`, `model.py`, `requirements.txt` and `laptop_price_dataset.csv` are at the repository root. If uploading through the browser doesn't include hidden files, create `.streamlit/config.toml` separately on GitHub.
+3. Visit https://share.streamlit.io/ and sign in with GitHub.
+4. Select **Create app**, then **Yup, I have an app**.
+5. Select your repository, branch `main` and main file path `app.py`.
+6. In Advanced settings, choose Python 3.12, then deploy.
+7. Share the resulting `streamlit.app` URL.
 
-| Metric | Result |
+## Model validation
+
+Original notebook and reproduced metrics (80:20 split, random state 42):
+
+| Metric | Value |
 |---|---:|
-| MAE | 4458.47 |
-| MSE | 28374924.10 |
-| RMSE | 5326.81 |
-| R-squared | 0.8767 |
- 
+| R² | 0.8767 |
+| MAE | ₹4,458.47 |
+| MSE | 28,374,924.10 ₹² |
+| RMSE | ₹5,326.81 |
 
-## Decision Log
-I selected Multiple Linear Regression because it uses multiple input features and can provide better predictions than using only one feature.
+The original example (HP, 16 GB RAM, 512 GB SSD, Gen 12, 3.5 GHz, 2 GB graphics) predicts ₹70,490.62.
 
-## Repository Contents
-- Jupyter Notebook
-- Dataset
-- README.md
-- Graphs and visualizations
-- Manual calculation worksheet
+This is an academic model based on the supplied dataset, not a live market-price service. Predictions are estimates; configurations that differ from training patterns may be less reliable.
+
+**Developer:** Pratik Laxman Chavan
